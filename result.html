@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="glass-card result-container" id="pdf-content">
+        <h1>Analysis Report</h1>
+
+        <div class="result-badge bg-{{ color }}">
+            {{ prediction }}
+        </div>
+
+        <div class="prob-circle">
+            {{ probability }}
+        </div>
+
+        <div class="input-summary">
+            <h2>Patient Data Summary</h2>
+            <div class="row">
+                {% if input_data %}
+                {% for key, value in input_data.items() %}
+                <div class="col-md-6 input-summary-item">
+                    <span class="input-label">{{ key|upper }}</span>
+                    <span class="input-value">{{ value }}</span>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted text-center">Input data details unavailable.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if shap_plot %}
+        <div class="shap-container mt-4">
+            <h2>AI Explanation (SHAP)</h2>
+            <p>The chart below shows how each feature contributed to the prediction.</p>
+            <div class="text-center">
+                <img src="{{ url_for('static', filename='shap_plots/' + shap_plot) }}" class="img-fluid rounded"
+                    alt="SHAP Plot" style="max-width: 100%; border: 1px solid #ddd;">
+            </div>
+            <div class="mt-3 p-3 bg-light rounded border">
+                <p class="mb-0">{{ shap_text|safe }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="d-print-none mt-4">
+            <a href="/" class="btn btn-outline-primary btn-lg mb-2">Analyze Another Patient</a>
+            <button onclick="downloadPDF()" class="btn btn-download btn-lg">Download Report as PDF</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('pdf-content');
+
+            // Clone the element to manipulate it for PDF without affecting the view
+            const clone = element.cloneNode(true);
+
+            // Remove buttons from clone
+            const buttons = clone.querySelector('.d-print-none');
+            if (buttons) buttons.remove();
+
+            // Adjust styles for PDF to ensure it fits and looks good
+            clone.style.width = '100%';
+            clone.style.maxWidth = '100%';
+            clone.style.background = 'white';
+            clone.style.boxShadow = 'none';
+            clone.style.border = 'none';
+            clone.style.margin = '0';
+            clone.style.padding = '20px';
+
+            const opt = {
+                margin: [10, 10, 10, 10],
+                filename: 'CKD_Analysis_Report.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(clone).save();
+        }
+    </script>
+</body>
+
+</html>

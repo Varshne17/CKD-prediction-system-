@@ -1,0 +1,232 @@
+/* Global Styles */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --text-primary: #2d3748;
+    --text-secondary: #4a5568;
+}
+
+body {
+    background: var(--secondary-gradient);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    margin: 0;
+}
+
+/* Container Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: var(--glass-shadow);
+    padding: 40px;
+    width: 100%;
+    max-width: 900px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Typography */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h2 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+}
+
+/* Form Elements */
+.form-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    transition: all 0.3s ease;
+    background-color: #f7fafc;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background-color: white;
+}
+
+/* Buttons */
+.btn-predict,
+.btn-download {
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    color: white;
+}
+
+.btn-primary.btn-predict {
+    background: var(--primary-gradient);
+}
+
+.btn-danger.btn-predict {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    background: linear-gradient(to right, #ed213a, #93291e);
+}
+
+.btn-success.btn-predict {
+    background: linear-gradient(to right, #11998e, #38ef7d);
+}
+
+.btn-download {
+    background: linear-gradient(to right, #00b09b, #96c93d);
+    margin-top: 20px;
+    width: 100%;
+}
+
+.btn-predict:hover,
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+/* Result Page */
+.result-container {
+    text-align: center;
+}
+
+.result-badge {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.bg-danger {
+    background: linear-gradient(to right, #cb2d3e, #ef473a) !important;
+}
+
+.bg-success {
+    background: linear-gradient(to right, #56ab2f, #a8e063) !important;
+}
+
+.prob-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    background: var(--primary-gradient);
+    box-shadow: 0 10px 20px rgba(118, 75, 162, 0.4);
+    position: relative;
+}
+
+.prob-circle::after {
+    content: 'Confidence';
+    position: absolute;
+    bottom: 25px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    font-weight: normal;
+}
+
+.input-summary {
+    text-align: left;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #edf2f7;
+}
+
+.input-summary-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf2f7;
+    align-items: center;
+}
+
+.input-summary-item:last-child {
+    border-bottom: none;
+}
+
+.input-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.input-value {
+    color: var(--text-primary);
+    font-weight: 500;
+    text-align: left;
+}
+
+/* Print / PDF Specific */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+        display: block;
+    }
+
+    .glass-card {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        pad: 0;
+        animation: none;
+    }
+
+    .result-container {
+        page-break-inside: avoid;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glass-card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
